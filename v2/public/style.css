@@ -1,0 +1,115 @@
+/* Custom styles for Quadrature Analyzer (v2 — mpmath-aware) */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Smooth transitions for interactive elements */
+button {
+    transition: all 0.2s ease-in-out;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Custom scrollbar for history list */
+#history-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#history-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+#history-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+#history-list::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* KaTeX rendering improvements */
+.katex {
+    font-size: 1.1em;
+}
+
+/* Collapsible advanced details section */
+details[open] summary ~ * {
+    animation: sweep 0.3s ease-in-out;
+}
+
+@keyframes sweep {
+    0%    { opacity: 0; transform: translateY(-8px); }
+    100%  { opacity: 1; transform: translateY(0); }
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details summary::before {
+    content: '\25B6';
+    display: inline-block;
+    margin-right: 6px;
+    transition: transform 0.15s ease;
+    font-size: 0.7em;
+    vertical-align: middle;
+}
+
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* Comparison panel side-by-side cards */
+#comparison-results .grid > div {
+    transition: box-shadow 0.2s ease;
+}
+
+#comparison-results .grid > div:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Recommendation badge pulse for investigate state */
+#recommendation-badge.bg-red-100 {
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+    0%, 100% { border-color: #fca5a5; }
+    50%      { border-color: #ef4444; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+    
+    #change-user-btn {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    /* Stack comparison cards vertically on small screens */
+    #comparison-results .grid {
+        grid-template-columns: 1fr !important;
+    }
+}
